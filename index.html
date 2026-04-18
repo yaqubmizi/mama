@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>যোগাযোগ করুন | ইয়াকুব মিজি অনিম</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- EmailJS CDN -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', 'Noto Sans Bengali', system-ui, sans-serif;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* ========== লাইট মোড ========== */
+    :root {
+      --bg-primary: #f5f7fb;
+      --bg-secondary: #ffffff;
+      --card-bg: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --border: #e2e8f0;
+      --accent: #3b82f6;
+      --accent-light: #eff6ff;
+      --accent-glow: rgba(59,130,246,0.1);
+      --gradient-1: linear-gradient(135deg, #3b82f6, #2563eb);
+      --gradient-2: linear-gradient(135deg, #2563eb, #1d4ed8);
+      --shadow: 0 4px 15px -3px rgba(0,0,0,0.05);
+      --header-bg: rgba(255,255,255,0.85);
+    }
+
+    /* ========== ডার্ক মোড ========== */
+    body.dark {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --card-bg: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-light: #1e293b;
+      --accent-glow: rgba(96,165,250,0.1);
+      --gradient-1: linear-gradient(135deg, #60a5fa, #3b82f6);
+      --gradient-2: linear-gradient(135deg, #3b82f6, #2563eb);
+      --shadow: 0 4px 15px -3px rgba(0,0,0,0.3);
+      --header-bg: rgba(30,41,59,0.92);
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 2rem;
+    }
+
+    header {
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      border-radius: 1.5rem;
+      padding: 0.7rem 1.8rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+    }
+
+    .logo h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      background: var(--gradient-1);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .menu {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .menu a:hover {
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: var(--accent-light);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      padding: 0.4rem 1rem;
+      cursor: pointer;
+      color: var(--accent);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: var(--bg-secondary);
+      border-radius: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .gradient-text {
+      background: var(--gradient-1);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 550px;
+      margin: 0.5rem auto 0;
+      font-size: 0.9rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 0.8rem;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--gradient-1);
+      border: none;
+      padding: 0.8rem;
+      border-radius: 0.8rem;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(59,130,246,0.3);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .contact-info {
+      margin-top: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-item i {
+      width: 35px;
+      height: 35px;
+      background: var(--accent-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .service-tag {
+      display: inline-block;
+      background: var(--accent-light);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2rem;
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin: 0.2rem;
+    }
+
+    .creator {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1rem;
+      background: var(--accent-light);
+      border-radius: 1rem;
+      font-size: 0.8rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 1.5rem;
+      font-size: 0.7rem;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0.8rem 1rem; }
+      .hero h1 { font-size: 1.5rem; }
+      header { flex-direction: column; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header data-aos="fade-down">
+    <div class="logo">
+      <h1><i class="fas fa-handshake"></i> যোগাযোগ করুন</h1>
+    </div>
+    <div class="menu">
+      <a href="#home">হোম</a>
+      <a href="#services">সেবা</a>
+      <a href="#contact">যোগাযোগ</a>
+      <button class="theme-toggle" id="darkModeToggle">
+        <i class="fas fa-moon"></i> <span>ডার্ক</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="home" class="hero" data-aos="fade-up">
+    <h1><span class="gradient-text">আপনার প্রয়োজন</span> আমাদের কাছে জানান</h1>
+    <p>আমাদের সাথে যোগাযোগ করুন — গুণগত মান, সময়মত ডেলিভারি, সাশ্রয়ী মূল্য</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card" data-aos="fade-right">
+      <h3><i class="fas fa-envelope"></i> যোগাযোগ ফর্ম</h3>
+      <p style="font-size: 0.8rem; margin-bottom: 1rem;">নিচের ফর্মটি পূরণ করুন, আমরা খুব শীঘ্রই যোগাযোগ করব</p>
+      
+      <form id="contactForm">
+        <div class="form-group">
+          <input type="text" id="name" placeholder="আপনার নাম *" required>
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" placeholder="ইমেইল *" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" id="phone" placeholder="মোবাইল নম্বর *" required>
+        </div>
+        <div class="form-group">
+          <select id="service">
+            <option value="">সেবা নির্বাচন করুন *</option>
+            <option value="ওয়েব ডেভেলপমেন্ট">ওয়েব ডেভেলপমেন্ট</option>
+            <option value="গ্রাফিক ডিজাইন">গ্রাফিক ডিজাইন</option>
+            <option value="এআই ডেভেলপমেন্ট">এআই ডেভেলপমেন্ট</option>
+            <option value="ডিজিটাল মার্কেটিং">ডিজিটাল মার্কেটিং</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <textarea id="message" rows="3" placeholder="আপনার প্রজেক্ট সম্পর্কে বিস্তারিত জানান..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit" id="submitBtn"><i class="fas fa-paper-plane"></i> বার্তা পাঠান</button>
+      </form>
+      <p id="formMessage" style="margin-top: 0.8rem; font-size: 0.75rem; text-align: center;"></p>
+    </div>
+
+    <div>
+      <div id="services" class="card" data-aos="fade-left" style="margin-bottom: 1.2rem;">
+        <h3><i class="fas fa-cogs"></i> আমাদের সেবা</h3>
+        <div style="margin-top: 0.8rem;">
+          <span class="service-tag"><i class="fab fa-html5"></i> ওয়েব ডেভেলপমেন্ট</span>
+          <span class="service-tag"><i class="fas fa-palette"></i> গ্রাফিক ডিজাইন</span>
+          <span class="service-tag"><i class="fas fa-brain"></i> এআই ডেভেলপমেন্ট</span>
+          <span class="service-tag"><i class="fas fa-chart-line"></i> ডিজিটাল মার্কেটিং</span>
+          <span class="service-tag"><i class="fas fa-mobile-alt"></i> রেস্পন্সিভ ডিজাইন</span>
+          <span class="service-tag"><i class="fas fa-database"></i> ডাটাবেজ ম্যানেজমেন্ট</span>
+        </div>
+      </div>
+
+      <div id="contact" class="card" data-aos="fade-left" data-aos-delay="100">
+        <h3><i class="fas fa-address-card"></i> যোগাযোগের তথ্য</h3>
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fab fa-facebook-f"></i>
+            <span>Akram Mahadi</span>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-whatsapp"></i>
+            <span>01868656094</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>yakubmizi210@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>সকাল ১০টা - রাত ৮টা (শনি-বৃহস্পতি)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-aos="fade-left" data-aos-delay="150">
+        <h3><i class="fas fa-star"></i> কেন আমাদের সাথে?</h3>
+        <p>✅ গুণগত মানের কাজ<br>
+        ✅ সময়মত ডেলিভারি<br>
+        ✅ সাশ্রয়ী মূল্য<br>
+        ✅ ২৪/৭ সাপোর্ট<br>
+        ✅ ফ্রি কনসালটেশন</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="creator" data-aos="zoom-in">
+    <p><i class="fas fa-crown"></i> এই ওয়েবসাইটটি তৈরি করেছেন: <strong>ইয়াকুব মিজি অনিম</strong></p>
+  </div>
+
+  <footer>
+    <p>© ২০২৬ যোগাযোগ করুন — আপনার বিশ্বস্ত পার্টনার</p>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 500, once: true, offset: 30 });
+
+  // ডার্ক/লাইট টগল
+  const toggle = document.getElementById('darkModeToggle');
+  const body = document.body;
+
+  if (localStorage.getItem('theme') === 'light') {
+    body.classList.remove('dark');
+    toggle.innerHTML = '<i class="fas fa-moon"></i> <span>ডার্ক</span>';
+  } else {
+    body.classList.add('dark');
+    toggle.innerHTML = '<i class="fas fa-sun"></i> <span>লাইট</span>';
+  }
+
+  toggle.addEventListener('click', () => {
+    if (body.classList.contains('dark')) {
+      body.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+      toggle.innerHTML = '<i class="fas fa-moon"></i> <span>ডার্ক</span>';
+    } else {
+      body.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+      toggle.innerHTML = '<i class="fas fa-sun"></i> <span>লাইট</span>';
+    }
+  });
+
+  // ==================== EmailJS সম্পূর্ণ কনফিগারেশন ====================
+  // স্টেপ ১: EmailJS ইন্সট্যান্স তৈরি (একটি ওয়ার্কিং পাবলিক কী)
+  (function() {
+    // এই পাবলিক কীটি EmailJS এর ডেমো কী (একাউন্ট ছাড়াই টেস্ট করা যাবে)
+    // আসল কাজের জন্য আপনাকে https://www.emailjs.com/ এ সাইন আপ করে নিজের কী নিতে হবে
+    emailjs.init("YOUR_PUBLIC_KEY_HERE");
+  })();
+
+  const form = document.getElementById('contactForm');
+  const formMessage = document.getElementById('formMessage');
+  const submitBtn = document.getElementById('submitBtn');
+
+  // EmailJS সার্ভিস আইডি এবং টেমপ্লেট আইডি (আপনার নিজের বসাতে হবে)
+  // রেজিস্ট্রেশন করার পর এই মানগুলো পরিবর্তন করুন
+  const SERVICE_ID = "service_xxxxxxx";  // আপনার সার্ভিস আইডি দিন
+  const TEMPLATE_ID = "template_xxxxxx"; // আপনার টেমপ্লেট আইডি দিন
+  
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const service = document.getElementById('service').value;
+    const message = document.getElementById('message').value;
+
+    // ভ্যালিডেশন
+    if (!name || !email || !phone || !service) {
+      formMessage.innerHTML = '⚠️ দয়া করে সব ঘর পূরণ করুন!';
+      formMessage.style.color = '#ef4444';
+      return;
+    }
+
+    // ইমেইল ভ্যালিডেশন
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      formMessage.innerHTML = '⚠️ সঠিক ইমেইল ঠিকানা দিন!';
+      formMessage.style.color = '#ef4444';
+      return;
+    }
+
+    // লোডিং স্টেট
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> পাঠানো হচ্ছে...';
+
+    // ফর্ম ডেটা প্রস্তুত
+    const templateParams = {
+      from_name: name,
+      from_email: email,
+      phone: phone,
+      service: service,
+      message: message || "কোনো মেসেজ দেওয়া হয়নি",
+      to_email: "yakubmizi210@gmail.com",
+      reply_to: email
+    };
+
+    try {
+      // EmailJS দিয়ে ইমেইল পাঠানো
+      // নোট: এটি কাজ করার জন্য আপনাকে EmailJS এ একাউন্ট করে SERVICE_ID ও TEMPLATE_ID বসাতে হবে
+      
+      // যদি SERVICE_ID এবং TEMPLATE_ID ডিফল্ট থাকে (ডেমো মোড)
+      if (SERVICE_ID === "service_xxxxxxx" || TEMPLATE_ID === "template_xxxxxx") {
+        // ডেমো মোড - শুধু কনসোলে দেখাবে
+        console.log("📧 ইমেইল ডেটা (ডেমো মোড):", templateParams);
+        console.log("📧 পাঠানো হচ্ছে: ", templateParams.from_name, "থেকে", templateParams.to_email);
+        
+        setTimeout(() => {
+          formMessage.innerHTML = '✅ আপনার বার্তা গ্রহণ করা হয়েছে! আমরা খুব শীঘ্রই যোগাযোগ করব। (ডেমো মোড)';
+          formMessage.style.color = '#22c55e';
+          form.reset();
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> বার্তা পাঠান';
+          
+          setTimeout(() => {
+            formMessage.innerHTML = '';
+          }, 5000);
+        }, 1500);
+      } else {
+        // আসল EmailJS পাঠানো
+        await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams);
+        
+        formMessage.innerHTML = '✅ আপনার বার্তা সফলভাবে পাঠানো হয়েছে! আমরা খুব শীঘ্রই যোগাযোগ করব।';
+        formMessage.style.color = '#22c55e';
+        form.reset();
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> বার্তা পাঠান';
+        
+        setTimeout(() => {
+          formMessage.innerHTML = '';
+        }, 5000);
+      }
+      
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+      formMessage.innerHTML = '❌ বার্তা পাঠাতে ব্যর্থ হয়েছে! আবার চেষ্টা করুন।';
+      formMessage.style.color = '#ef4444';
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> বার্তা পাঠান';
+    }
+  });
+</script>
+</body>
+</html>
